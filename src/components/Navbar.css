@@ -1,0 +1,1074 @@
+/* =========================================
+   FUTURISTIC NAVBAR
+========================================= */
+
+.cosmic-navbar {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+
+  z-index: 1000;
+
+  transform: translateX(-50%);
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+
+  width: min(92%, 1200px);
+  height: 76px;
+
+  padding: 0 28px;
+
+  border: 1px solid rgba(184, 132, 255, 0.18);
+  border-radius: 50px;
+
+  background: linear-gradient(
+    120deg,
+    rgba(37, 21, 58, 0.65),
+    rgba(17, 10, 29, 0.75),
+    rgba(34, 18, 54, 0.65)
+  );
+
+  backdrop-filter: blur(25px) saturate(160%);
+  -webkit-backdrop-filter: blur(25px) saturate(160%);
+
+  box-shadow:
+    0 15px 50px rgba(0, 0, 0, 0.22),
+    0 0 35px rgba(126, 54, 225, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  transition:
+    top 400ms ease,
+    height 400ms ease,
+    width 400ms ease,
+    background 400ms ease,
+    border-color 400ms ease,
+    box-shadow 400ms ease;
+}
+
+/* =========================================
+   ANIMATED BORDER LIGHT
+========================================= */
+
+.navbar-light {
+  position: absolute;
+  inset: -1px;
+
+  border-radius: inherit;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.navbar-light::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: -35%;
+
+  width: 35%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #a65cff,
+    #efdcff,
+    #a65cff,
+    transparent
+  );
+
+  filter: drop-shadow(0 0 6px #a65cff);
+
+  animation: navbarLightSweep 8s ease-in-out infinite;
+}
+
+.navbar-light::after {
+  content: "";
+
+  position: absolute;
+  bottom: 0;
+  left: 25%;
+
+  width: 50%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(178, 109, 255, 0.4),
+    transparent
+  );
+}
+
+@keyframes navbarLightSweep {
+  0% {
+    left: -35%;
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  65% {
+    opacity: 1;
+  }
+
+  80%,
+  100% {
+    left: 105%;
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   SCROLLED NAVBAR
+========================================= */
+
+.cosmic-navbar.navbar-scrolled {
+  top: 14px;
+
+  width: min(90%, 1100px);
+  height: 65px;
+
+  background: rgba(17, 9, 29, 0.9);
+
+  border-color: rgba(179, 114, 255, 0.25);
+
+  box-shadow:
+    0 15px 45px rgba(0, 0, 0, 0.35),
+    0 0 30px rgba(142, 62, 255, 0.08);
+}
+
+/* =========================================
+   BRAND LOGO
+========================================= */
+
+.cosmic-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 12px;
+
+  width: max-content;
+
+  text-decoration: none;
+}
+
+.cosmic-brand .navbar-icon {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: auto;
+  height: auto;
+
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+  border-radius: 0;
+
+  text-decoration: none;
+}
+
+.cosmic-brand .code-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: auto;
+  height: auto;
+
+  background: transparent;
+  box-shadow: none;
+
+  transition: transform 350ms ease;
+}
+
+.cosmic-brand .code-icon > span {
+  color: #bd85ff;
+
+  font-family: "Consolas", monospace;
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 1;
+
+  letter-spacing: -3px;
+
+  text-shadow:
+    0 0 12px rgba(180, 108, 255, 0.65),
+    0 0 28px rgba(137, 55, 255, 0.35);
+
+  transition:
+    color 300ms ease,
+    text-shadow 300ms ease;
+}
+
+.cosmic-brand .navbar-wordmark {
+  display: block;
+
+  color: #faf5ff;
+
+  font-family: "Orbitron", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+
+  line-height: 1.2;
+  letter-spacing: 3px;
+
+  text-decoration: none;
+
+  transition:
+    color 300ms ease,
+    text-shadow 300ms ease;
+}
+
+.cosmic-brand:hover .code-icon {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.cosmic-brand:hover .code-icon > span {
+  color: #e4caff;
+
+  text-shadow:
+    0 0 15px #b573ff,
+    0 0 35px #8b3dff;
+}
+
+.cosmic-brand:hover .navbar-wordmark {
+  color: #d5b5ff;
+
+  text-shadow: 0 0 20px rgba(173, 100, 255, 0.4);
+}
+
+/* =========================================
+   CENTER NAVIGATION
+========================================= */
+
+.cosmic-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  padding: 5px;
+
+  border: 1px solid rgba(255, 255, 255, 0.055);
+  border-radius: 50px;
+
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.cosmic-nav-link {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 11px 20px;
+
+  border: 1px solid transparent;
+  border-radius: 50px;
+
+  color: #b5a5c9;
+
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.3;
+
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition:
+    color 300ms ease,
+    background 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.navigation-icon {
+  display: none;
+
+  font-size: 17px;
+}
+
+/* NAVIGATION HOVER */
+
+.cosmic-nav-link:hover {
+  color: #f3eaff;
+
+  background: rgba(170, 105, 255, 0.08);
+}
+
+/* ACTIVE NAVIGATION */
+
+.cosmic-nav-link.active {
+  color: #e1c7ff;
+
+  background: linear-gradient(
+    135deg,
+    rgba(158, 84, 255, 0.22),
+    rgba(126, 55, 226, 0.1)
+  );
+
+  border-color: rgba(177, 113, 255, 0.23);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 20px rgba(145, 63, 255, 0.08);
+}
+
+/* GLOWING ACTIVE INDICATOR */
+
+.nav-active-dot {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+
+  width: 0;
+  height: 2px;
+
+  transform: translateX(-50%);
+
+  border-radius: 20px;
+
+  background: #c38aff;
+
+  box-shadow:
+    0 0 8px #b66aff,
+    0 0 18px #8e40ff;
+
+  opacity: 0;
+
+  transition:
+    width 350ms ease,
+    opacity 300ms ease;
+}
+
+.cosmic-nav-link.active .nav-active-dot {
+  width: 23px;
+  opacity: 1;
+}
+
+/* =========================================
+   NAVBAR ACTIONS
+========================================= */
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 15px;
+}
+
+/* CONTACT BUTTON */
+
+.navbar-contact-button {
+  position: relative;
+  isolation: isolate;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  height: 44px;
+  padding: 0 23px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(201, 153, 255, 0.55);
+  border-radius: 50px;
+
+  background: linear-gradient(
+    115deg,
+    #9e58f8,
+    #7332d5
+  );
+
+  color: #fff;
+
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+
+  box-shadow:
+    0 5px 22px rgba(135, 59, 255, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.navbar-contact-button svg {
+  font-size: 18px;
+
+  transition: transform 300ms ease;
+}
+
+/* BUTTON SHINE */
+
+.navbar-contact-button::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+
+  transform: translateX(-120%) skewX(-20deg);
+
+  transition: transform 650ms ease;
+}
+
+.navbar-contact-button:hover::before {
+  transform: translateX(120%) skewX(-20deg);
+}
+
+.navbar-contact-button:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 8px 30px rgba(151, 71, 255, 0.45),
+    0 0 20px rgba(150, 69, 255, 0.15);
+}
+
+.navbar-contact-button:hover svg {
+  transform: translate(3px, -3px);
+}
+
+.navbar-contact-button:active {
+  transform: scale(0.97);
+}
+
+/* =========================================
+   MOBILE HAMBURGER
+========================================= */
+
+.cosmic-toggle {
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+
+  width: 43px;
+  height: 43px;
+
+  background: rgba(161, 93, 255, 0.08);
+
+  border: 1px solid rgba(186, 127, 255, 0.2);
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  transition: 300ms ease;
+}
+
+.cosmic-toggle span {
+  display: block;
+
+  width: 19px;
+  height: 2px;
+
+  background: #d3afff;
+  border-radius: 10px;
+
+  transition:
+    transform 300ms ease,
+    opacity 300ms ease,
+    width 300ms ease;
+}
+
+.cosmic-toggle span:nth-child(2) {
+  width: 14px;
+  align-self: center;
+}
+
+.cosmic-toggle:hover {
+  background: rgba(159, 89, 255, 0.18);
+
+  box-shadow: 0 0 20px rgba(153, 75, 255, 0.2);
+}
+
+.cosmic-toggle.toggle-active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.cosmic-toggle.toggle-active span:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+
+.cosmic-toggle.toggle-active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =========================================
+   INTRO ANIMATION INTEGRATION
+========================================= */
+
+.is-intro .cosmic-navbar {
+  background: transparent;
+
+  border-color: transparent;
+  box-shadow: none;
+
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.is-intro .cosmic-brand .navbar-icon,
+.is-intro .cosmic-brand .navbar-wordmark {
+  opacity: 0;
+}
+
+.is-intro .cosmic-navigation,
+.is-intro .navbar-actions,
+.is-intro .navbar-light {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.portfolio:not(.is-intro) .navbar-actions {
+  animation: navbarReveal 750ms ease 150ms both;
+}
+
+@media (min-width: 901px) {
+  .portfolio:not(.is-intro) .cosmic-navigation {
+    animation: navbarReveal 750ms ease 100ms both;
+  }
+}
+
+@keyframes navbarReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .cosmic-navbar {
+    padding: 0 22px;
+  }
+
+  .cosmic-nav-link {
+    padding: 10px 15px;
+  }
+
+  .cosmic-navigation {
+    gap: 3px;
+  }
+
+  .cosmic-brand .navbar-wordmark {
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+
+  .cosmic-brand .code-icon > span {
+    font-size: 27px;
+  }
+
+  .navbar-contact-button {
+    padding: 0 19px;
+  }
+}
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+@media (max-width: 900px) {
+  .cosmic-navbar {
+    top: 16px;
+
+    grid-template-columns: 1fr auto;
+
+    width: 92%;
+    height: 68px;
+
+    padding: 0 20px;
+  }
+
+  .cosmic-navbar.navbar-scrolled {
+    top: 10px;
+
+    width: 94%;
+    height: 62px;
+  }
+
+  .cosmic-toggle {
+    display: flex;
+  }
+
+  .cosmic-navigation {
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+
+    width: 100%;
+
+    padding: 14px;
+
+    background: rgba(23, 13, 38, 0.97);
+
+    border: 1px solid rgba(183, 119, 255, 0.2);
+    border-radius: 25px;
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.35),
+      0 0 35px rgba(138, 57, 255, 0.08);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-12px) scale(0.98);
+    transform-origin: top center;
+
+    transition:
+      opacity 300ms ease,
+      transform 300ms ease,
+      visibility 300ms ease;
+  }
+
+  .cosmic-navigation.navigation-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0) scale(1);
+  }
+
+  .cosmic-nav-link {
+    justify-content: flex-start;
+    gap: 15px;
+
+    width: 100%;
+
+    padding: 17px 20px;
+
+    border-radius: 15px;
+
+    font-size: 14px;
+  }
+
+  .navigation-icon {
+    display: block;
+
+    color: #b586f1;
+    font-size: 19px;
+  }
+
+  .cosmic-nav-link.active .navigation-icon {
+    color: #d8b4ff;
+  }
+
+  .nav-active-dot {
+    top: 50%;
+    right: 20px;
+    bottom: auto;
+    left: auto;
+
+    transform: translateY(-50%);
+
+    border-radius: 50%;
+  }
+
+  .cosmic-nav-link.active .nav-active-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  /* MOBILE MENU STAGGER */
+
+  .navigation-open .cosmic-nav-link {
+    animation: mobileLinkReveal 350ms ease both;
+  }
+
+  .navigation-open .cosmic-nav-link:nth-child(1) {
+    animation-delay: 50ms;
+  }
+
+  .navigation-open .cosmic-nav-link:nth-child(2) {
+    animation-delay: 100ms;
+  }
+
+  .navigation-open .cosmic-nav-link:nth-child(3) {
+    animation-delay: 150ms;
+  }
+
+  .navigation-open .cosmic-nav-link:nth-child(4) {
+    animation-delay: 200ms;
+  }
+}
+
+@keyframes mobileLinkReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 600px) {
+  .cosmic-navbar {
+    height: 62px;
+    padding: 0 16px;
+  }
+
+  .cosmic-brand {
+    gap: 9px;
+  }
+
+  .cosmic-brand .navbar-wordmark {
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+
+  .cosmic-brand .code-icon > span {
+    font-size: 25px;
+    letter-spacing: -2px;
+  }
+
+  .navbar-actions {
+    gap: 10px;
+  }
+
+  .navbar-contact-button {
+    height: 38px;
+    padding: 0 15px;
+
+    gap: 6px;
+
+    font-size: 11px;
+  }
+
+  .navbar-contact-button svg {
+    font-size: 15px;
+  }
+
+  .cosmic-toggle {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 380px) {
+  .navbar-contact-button {
+    display: none;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.cosmic-navbar a:focus-visible,
+.cosmic-navbar button:focus-visible {
+  outline: 2px solid #bd85ff;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-navbar,
+  .cosmic-navbar *,
+  .cosmic-navbar *::before,
+  .cosmic-navbar *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* =========================================
+   FIRST SCROLL LIGHT EFFECT
+========================================= */
+
+.navbar-scroll-flash {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+  border-radius: inherit;
+
+  pointer-events: none;
+}
+
+.navbar-scroll-flash::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: -50%;
+
+  width: 35%;
+  height: 100%;
+
+  transform: skewX(-25deg);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(173, 100, 255, 0.08),
+    rgba(220, 182, 255, 0.2),
+    transparent
+  );
+
+  opacity: 0;
+}
+
+.cosmic-navbar.first-scroll
+.navbar-scroll-flash::before {
+  animation: firstScrollFlash 1.2s ease forwards;
+}
+
+@keyframes firstScrollFlash {
+  0% {
+    left: -50%;
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    left: 120%;
+    opacity: 0;
+  }
+}
+
+/* SMOOTHER NAVBAR COMPRESSION */
+
+.cosmic-navbar {
+  transition:
+    top 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    width 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    height 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 500ms ease,
+    border-color 500ms ease,
+    box-shadow 500ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-navbar,
+  .navbar-scroll-flash::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* =========================================
+   FIX NAVBAR ALIGNMENT
+========================================= */
+
+.cosmic-navbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-rows: 1fr;
+
+  align-items: center;
+
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+
+  box-sizing: border-box;
+}
+
+/* PREVENT ANIMATION ELEMENTS FROM TAKING SPACE */
+
+.cosmic-navbar .navbar-light,
+.cosmic-navbar .navbar-scroll-flash {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  border-radius: inherit;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* LEFT - LOGO */
+
+.cosmic-navbar .cosmic-brand {
+  grid-column: 1;
+  grid-row: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  justify-self: start;
+
+  gap: 12px;
+
+  position: relative;
+  z-index: 2;
+
+  margin: 0;
+}
+
+/* RESET OLD LOGO POSITIONING */
+
+.cosmic-navbar .navbar-icon,
+.cosmic-navbar .navbar-wordmark {
+  position: relative;
+
+  inset: auto;
+
+  grid-column: auto;
+  grid-row: auto;
+
+  margin: 0;
+  padding: 0;
+
+  transform: none;
+}
+
+/* CENTER - NAVIGATION */
+
+.cosmic-navbar .cosmic-navigation {
+  grid-column: 2;
+  grid-row: 1;
+
+  justify-self: center;
+
+  width: max-content;
+  margin: 0;
+
+  z-index: 2;
+}
+
+/* RIGHT - CONTACT BUTTON */
+
+.cosmic-navbar .navbar-actions {
+  grid-column: 3;
+  grid-row: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: end;
+
+  position: relative;
+  z-index: 2;
+
+  width: max-content;
+
+  margin: 0;
+  padding: 0;
+}
+
+.cosmic-navbar .navbar-contact-button {
+  margin: 0;
+
+  flex-shrink: 0;
+}
+
+/* =========================================
+   DESKTOP
+========================================= */
+
+@media (min-width: 901px) {
+  .cosmic-navbar .cosmic-navigation {
+    position: relative;
+
+    inset: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: row;
+    flex-wrap: nowrap;
+
+    gap: 6px;
+    padding: 5px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 900px) {
+  .cosmic-navbar {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 1fr;
+  }
+
+  .cosmic-navbar .cosmic-brand {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .cosmic-navbar .navbar-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .cosmic-navbar .cosmic-navigation {
+    position: absolute;
+
+    grid-column: auto;
+    grid-row: auto;
+
+    top: calc(100% + 14px);
+    left: 0;
+
+    width: 100%;
+
+    flex-direction: column;
+
+    z-index: 5;
+  }
+}

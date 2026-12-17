@@ -1,0 +1,469 @@
+/* =========================================
+   KALOY DESIGN SYSTEM
+========================================= */
+
+:root {
+  --background: #0e0718;
+  --background-secondary: #130b20;
+  --surface: #1a102b;
+  --primary: #a66aff;
+  --primary-dark: #7133d9;
+  --primary-light: #d5b5ff;
+  --text: #faf7ff;
+  --muted: #b6abc9;
+  --border: rgba(187, 139, 255, 0.16);
+  --glass: rgba(27, 15, 45, 0.65);
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #8c4ee5;
+  color: #fff;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e0718;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #63389c;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #aa6bff;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline-color: var(--primary);
+}
+
+/* =========================================
+   INTRO ANIMATION
+========================================= */
+
+.intro-layer::before {
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      #36165d,
+      #170c29 40%,
+      #0e0718 75%
+    );
+}
+
+.intro-wordmark {
+  text-shadow:
+    0 0 25px rgba(177, 112, 255, 0.5),
+    0 0 60px rgba(138, 58, 255, 0.25);
+}
+
+.intro-icon .code-icon > span {
+  color: #d2abff;
+
+  text-shadow:
+    0 0 15px #bb7bff,
+    0 0 45px #8b39ff;
+}
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.about-section,
+.tools-section,
+.contact-section {
+  position: relative;
+  min-height: auto;
+
+  padding: 130px max(6%, calc((100% - 1200px) / 2));
+
+  background: var(--background);
+}
+
+.about-section {
+  background:
+    radial-gradient(
+      ellipse at 15% 50%,
+      rgba(103, 43, 178, 0.14),
+      transparent 55%
+    ),
+    var(--background);
+}
+
+.tools-section {
+  background:
+    radial-gradient(
+      ellipse at 80% 45%,
+      rgba(103, 43, 178, 0.13),
+      transparent 60%
+    ),
+    var(--background);
+}
+
+.contact-section {
+  background:
+    radial-gradient(
+      ellipse at 20% 60%,
+      rgba(123, 58, 225, 0.15),
+      transparent 55%
+    ),
+    var(--background);
+}
+
+/* SECTION HEADINGS */
+
+.abouts h2,
+.project-title h2,
+.tools-title,
+.contact-title {
+  font-weight: 700;
+  letter-spacing: -1.5px;
+
+  background: linear-gradient(
+    110deg,
+    #ffffff,
+    #d6b8ff,
+    #a766ff
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =========================================
+   ABOUT
+========================================= */
+
+.abouts p {
+  color: var(--muted);
+  line-height: 1.95;
+  font-size: 16px;
+}
+
+.services {
+  gap: 18px;
+}
+
+.service-item {
+  padding: 22px 26px;
+
+  background: rgba(34, 19, 55, 0.55);
+
+  border: 1px solid var(--border);
+  border-radius: 20px;
+
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    background 300ms ease;
+}
+
+.service-item:hover {
+  transform: translateX(8px);
+
+  background: rgba(104, 49, 170, 0.15);
+  border-color: rgba(174, 110, 255, 0.45);
+}
+
+.service-item img {
+  filter: drop-shadow(0 0 12px rgba(164, 98, 255, 0.3));
+}
+
+.service-item p {
+  color: #eee5ff;
+}
+
+/* =========================================
+   PROJECTS
+========================================= */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  width: 100%;
+}
+
+.project-card {
+  position: relative;
+
+  width: 100%;
+  padding: 18px;
+
+  background: linear-gradient(
+    145deg,
+    #211333,
+    #160e24
+  );
+
+  border: 1px solid var(--border);
+  border-radius: 24px;
+
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+
+  overflow: hidden;
+
+  transition:
+    transform 350ms ease,
+    border-color 350ms ease,
+    box-shadow 350ms ease;
+}
+
+/* REMOVE OLD RED ANIMATED BORDER */
+
+.project-card::before,
+.project-card::after {
+  content: none;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+
+  border-color: rgba(180, 114, 255, 0.55);
+
+  box-shadow:
+    0 20px 60px rgba(80, 27, 142, 0.25),
+    0 0 25px rgba(141, 64, 255, 0.1);
+}
+
+.project-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 15px;
+
+  transition: transform 400ms ease;
+}
+
+.project-card:hover img {
+  transform: scale(1.025);
+}
+
+.project-name {
+  margin: 20px 0 12px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech-stack span {
+  padding: 6px 13px;
+
+  border-radius: 100px;
+  border: 1px solid rgba(174, 115, 255, 0.2);
+
+  background: rgba(142, 68, 237, 0.09);
+  color: #d2afff;
+
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.tech-stack span:hover {
+  background: rgba(158, 87, 255, 0.25);
+}
+
+/* =========================================
+   TECHNOLOGY CAROUSEL
+========================================= */
+
+.tools-carousel-container {
+  padding: 80px 0;
+  background: #120a1e;
+
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.tools-marquee {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+}
+
+.tool-card {
+  background: #1e1230;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+
+  box-shadow: none;
+
+  transition: 300ms ease;
+}
+
+.tool-card:hover {
+  background: #2a1644;
+  border-color: #9b61ee;
+
+  transform: translateY(-5px);
+
+  box-shadow: 0 0 30px rgba(143, 70, 255, 0.25);
+}
+
+/* =========================================
+   CONTACT
+========================================= */
+
+.contact-subtitle {
+  border-left-color: var(--primary);
+  color: var(--primary-light);
+}
+
+.contact-right {
+  padding: 35px;
+
+  border: 1px solid var(--border);
+  border-radius: 25px;
+
+  background: rgba(29, 17, 47, 0.6);
+
+  backdrop-filter: blur(20px);
+}
+
+.form-group label {
+  color: #cbb9e4;
+}
+
+.form-group input,
+.form-group textarea {
+  color: #fff;
+  border-bottom-color: #493360;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-bottom-color: #b06aff;
+}
+
+.contact-submit-left {
+  border: 1px solid #ad71ff;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    120deg,
+    #9b55f5,
+    #7133d9
+  );
+
+  box-shadow: 0 8px 30px rgba(134, 60, 255, 0.25);
+}
+
+.contact-submit-left:hover {
+  transform: translateY(-4px);
+
+  box-shadow: 0 12px 40px rgba(143, 67, 255, 0.45);
+}
+
+.contact-notice {
+  color: #d5b5ff;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+  background: #0b0612;
+  border-top: 1px solid var(--border);
+}
+
+.footer hr {
+  border-color: var(--border);
+}
+
+.footer-icons a {
+  background: #211432;
+  border: 1px solid var(--border);
+  color: #d8baff;
+}
+
+.footer-icons a:hover {
+  background: #8c49eb;
+  color: #fff;
+
+  box-shadow: 0 0 25px rgba(153, 79, 255, 0.4);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    top: 15px;
+    height: 62px;
+    padding: 0 22px;
+  }
+
+  .navbar nav.is-open {
+    background: #1b102c;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+  }
+
+  .navbar nav a::after {
+    display: none;
+  }
+
+  .navbar nav a.active {
+    background: rgba(164, 98, 255, 0.12);
+  }
+}
+
+@media (max-width: 768px) {
+  .about-section,
+  .tools-section,
+  .contact-section {
+    padding: 85px 24px;
+  }
+
+  .contact-right {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .navbar-wordmark {
+    font-size: 17px;
+  }
+
+  .abouts p {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,1027 @@
+/* =========================================
+   FUTURISTIC HERO
+========================================= */
+
+.cosmic-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  padding: 110px 24px 85px;
+
+  overflow: hidden;
+  background: #0e0718;
+  color: #fff;
+}
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+.cosmic-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 39%,
+      #21103b 0%,
+      #130a22 35%,
+      #0e0718 75%
+    );
+}
+
+.cosmic-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(174, 116, 255, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(174, 116, 255, 0.045) 1px,
+      transparent 1px
+    );
+
+  background-size: 65px 65px;
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black,
+    transparent 75%
+  );
+}
+
+.ambient-light {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.12;
+
+  animation: ambientFloat 12s ease-in-out infinite alternate;
+}
+
+.light-one {
+  top: 5%;
+  left: -180px;
+  background: #7024d9;
+}
+
+.light-two {
+  right: -180px;
+  bottom: 0;
+  background: #5435d5;
+  animation-delay: -6s;
+}
+
+/* STARS */
+
+.cosmic-star {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: #dcc5ff;
+  box-shadow: 0 0 7px #b778ff;
+
+  animation: starTwinkle ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes ambientFloat {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(70px, 60px);
+  }
+}
+
+/* =========================================
+   HERO CONTENT
+========================================= */
+
+.cosmic-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  max-width: 1200px;
+  text-align: center;
+}
+
+/* STATUS */
+
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 9px 18px;
+  border: 1px solid rgba(191, 145, 255, 0.2);
+  border-radius: 100px;
+
+  background: rgba(134, 76, 209, 0.08);
+  backdrop-filter: blur(12px);
+
+  color: #d9c5f6;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.status-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+
+  background: #67efb2;
+  box-shadow: 0 0 12px #67efb2;
+
+  animation: statusPulse 2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  50% {
+    box-shadow: 0 0 18px #67efb2;
+    opacity: 0.55;
+  }
+}
+
+/* =========================================
+   ORBIT UNIVERSE
+========================================= */
+
+.orbit-universe {
+  position: relative;
+  isolation: isolate;
+
+  width: min(900px, 100%);
+  height: clamp(280px, 42vh, 450px);
+
+  margin: 8px auto 0;
+}
+
+/* LIGHT BEAM */
+
+.energy-beam {
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  z-index: 0;
+
+  width: 2px;
+  height: 80%;
+
+  transform: translateX(-50%);
+
+  background: linear-gradient(
+    transparent,
+    rgba(172, 99, 255, 0.35),
+    transparent
+  );
+
+  box-shadow:
+    -25px 0 35px #883dff,
+    25px 0 35px #883dff;
+
+  opacity: 0.5;
+}
+
+/* PORTRAIT GLOW */
+
+.portrait-aura {
+  position: absolute;
+  top: 49%;
+  left: 50%;
+  z-index: 0;
+
+  width: min(65%, 500px);
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(162, 76, 255, 0.45),
+    rgba(109, 40, 217, 0.2) 40%,
+    transparent 72%
+  );
+
+  filter: blur(25px);
+
+  animation: auraPulse 5s ease-in-out infinite;
+}
+
+@keyframes auraPulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* CENTRAL ENERGY SPHERE */
+
+.energy-core {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  z-index: 1;
+
+  height: 65%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+
+  background:
+    radial-gradient(
+      circle at 50% 75%,
+      #9c58f2,
+      #51218e 52%,
+      #261047 100%
+    );
+
+  border: 1px solid rgba(209, 165, 255, 0.18);
+
+  box-shadow:
+    0 0 45px rgba(139, 60, 255, 0.35),
+    0 0 110px rgba(120, 45, 255, 0.25),
+    inset 0 0 35px rgba(207, 158, 255, 0.2);
+}
+
+/* =========================================
+   PORTRAIT
+========================================= */
+
+.portrait-wrapper {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  z-index: 4;
+
+  height: 88%;
+  width: 100%;
+
+  transform: translateX(-50%);
+
+  pointer-events: none;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 72%,
+    transparent 100%
+  );
+}
+
+.cosmic-portrait {
+  position: absolute;
+  top: 0;
+  left: 50%;
+
+  width: auto;
+  max-width: none;
+  height: 105%;
+
+  filter:
+    drop-shadow(0 0 18px rgba(182, 116, 255, 0.4))
+    drop-shadow(0 0 40px rgba(119, 50, 255, 0.25));
+
+  animation: portraitFloat 6s ease-in-out infinite;
+}
+
+@keyframes portraitFloat {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+
+  50% {
+    transform: translate(-50%, -8px);
+  }
+}
+
+/* =========================================
+   ELLIPTICAL RINGS
+========================================= */
+
+.orbit-ring {
+  position: absolute;
+  top: 57%;
+  left: 50%;
+  z-index: 2;
+
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+
+  border: 1px solid rgba(174, 112, 255, 0.32);
+
+  box-shadow:
+    0 0 12px rgba(130, 65, 255, 0.08),
+    inset 0 0 12px rgba(130, 65, 255, 0.05);
+
+  pointer-events: none;
+
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.15),
+    black
+  );
+}
+
+.ring-one {
+  width: 90%;
+  height: 68%;
+}
+
+.ring-two {
+  width: 79%;
+  height: 59%;
+  border-color: rgba(183, 133, 255, 0.45);
+}
+
+.ring-three {
+  width: 68%;
+  height: 50%;
+  border-color: rgba(183, 133, 255, 0.25);
+}
+
+/* GLOWING FLOOR */
+
+.orbit-floor {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  z-index: 3;
+
+  width: 55%;
+  height: 35px;
+
+  transform: translateX(-50%);
+
+  background: radial-gradient(
+    ellipse,
+    rgba(177, 104, 255, 0.55),
+    rgba(115, 41, 233, 0.22),
+    transparent 70%
+  );
+
+  filter: blur(12px);
+}
+
+/* =========================================
+   FLOATING TECH STACK
+========================================= */
+
+.technology-orbit {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.orbit-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 54px;
+  height: 54px;
+
+  offset-path: ellipse(45% 34% at 50% 57%);
+  offset-rotate: 0deg;
+  offset-anchor: center;
+
+  animation:
+    orbitMotion 40s linear infinite,
+    orbitDepth 40s linear infinite;
+
+  animation-delay: var(--orbit-delay);
+
+  pointer-events: auto;
+  cursor: default;
+}
+
+.technology-icon {
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  height: 100%;
+
+  border-radius: 17px;
+
+  background: rgba(29, 15, 49, 0.85);
+
+  border: 1px solid rgba(193, 153, 255, 0.25);
+
+  backdrop-filter: blur(15px);
+
+  color: var(--icon-color);
+  font-size: 27px;
+
+  box-shadow:
+    0 0 25px rgba(134, 66, 255, 0.22),
+    inset 0 0 12px rgba(255, 255, 255, 0.04);
+
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease,
+    border-color 300ms ease;
+}
+
+/* ORBIT MOVEMENT */
+
+@keyframes orbitMotion {
+  from {
+    offset-distance: 0%;
+  }
+
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* DEPTH EFFECT */
+
+@keyframes orbitDepth {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.95;
+    z-index: 5;
+  }
+
+  25% {
+    transform: scale(1.12);
+    opacity: 1;
+    z-index: 6;
+  }
+
+  50% {
+    transform: scale(0.9);
+    opacity: 0.95;
+    z-index: 5;
+  }
+
+  75% {
+    transform: scale(0.75);
+    opacity: 0.65;
+    z-index: 2;
+  }
+}
+
+/* PAUSE WHEN HOVERING */
+
+.technology-orbit:has(.orbit-item:hover) .orbit-item {
+  animation-play-state: paused;
+}
+
+.orbit-item:hover .technology-icon {
+  transform: translateY(-5px) scale(1.15);
+  border-color: var(--icon-color);
+
+  box-shadow:
+    0 0 25px color-mix(
+      in srgb,
+      var(--icon-color) 40%,
+      transparent
+    );
+}
+
+.technology-label {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+
+  transform: translate(-50%, 5px);
+
+  padding: 5px 12px;
+  border-radius: 8px;
+
+  background: #231435;
+  border: 1px solid #493066;
+
+  color: #fff;
+  font-size: 11px;
+  white-space: nowrap;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: 250ms ease;
+}
+
+.orbit-item:hover .technology-label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* =========================================
+   HERO TYPOGRAPHY
+========================================= */
+
+.cosmic-introduction {
+  position: relative;
+  z-index: 8;
+  margin-top: 10px;
+}
+
+.cosmic-eyebrow {
+  margin-bottom: 8px;
+
+  color: #c299ff;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 6px;
+}
+
+.cosmic-introduction h1 {
+  margin: 0;
+
+  font-size: clamp(2.7rem, 5.6vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -3px;
+
+  color: #faf7ff;
+}
+
+.cosmic-introduction h1 span {
+  background: linear-gradient(
+    110deg,
+    #e7d5ff,
+    #b77aff,
+    #8851ff,
+    #d5a8ff
+  );
+
+  background-size: 200% auto;
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: gradientFlow 7s ease-in-out infinite alternate;
+}
+
+@keyframes gradientFlow {
+  from {
+    background-position: 0% center;
+  }
+
+  to {
+    background-position: 100% center;
+  }
+}
+
+.cosmic-role {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+
+  margin-top: 15px;
+}
+
+.cosmic-role p {
+  color: #d3b2ff;
+  font-size: clamp(13px, 1.4vw, 18px);
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.role-line {
+  width: 55px;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #a167ee
+  );
+}
+
+.role-line:last-child {
+  transform: rotate(180deg);
+}
+
+.cosmic-description {
+  max-width: 540px;
+  margin: 18px auto 0;
+
+  color: #b6abc9;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+/* =========================================
+   HERO BUTTONS
+========================================= */
+
+.cosmic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+
+  margin-top: 30px;
+}
+
+.cosmic-button,
+.cosmic-github {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  height: 52px;
+  border-radius: 14px;
+  text-decoration: none;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease,
+    background 300ms ease;
+}
+
+.cosmic-button {
+  padding: 0 26px;
+}
+
+.cosmic-button svg {
+  font-size: 19px;
+}
+
+.cosmic-primary {
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(
+    120deg,
+    #9b55f5,
+    #7133d9
+  );
+
+  border: 1px solid #b47aff;
+  color: #fff;
+
+  box-shadow:
+    0 8px 30px rgba(134, 60, 255, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+.cosmic-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  transform: translateX(-120%) skewX(-20deg);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+
+  transition: transform 600ms ease;
+}
+
+.cosmic-primary:hover::before {
+  transform: translateX(120%) skewX(-20deg);
+}
+
+.cosmic-primary:hover {
+  transform: translateY(-4px);
+
+  box-shadow: 0 12px 40px rgba(143, 67, 255, 0.5);
+}
+
+.cosmic-secondary,
+.cosmic-github {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(189, 143, 255, 0.3);
+
+  color: #eee4ff;
+  backdrop-filter: blur(15px);
+}
+
+.cosmic-github {
+  width: 52px;
+  font-size: 22px;
+}
+
+.cosmic-secondary:hover,
+.cosmic-github:hover {
+  transform: translateY(-4px);
+
+  background: rgba(153, 88, 255, 0.15);
+  border-color: #ae76ff;
+
+  box-shadow: 0 0 25px rgba(141, 72, 255, 0.2);
+}
+
+/* =========================================
+   SCROLL INDICATOR
+========================================= */
+
+.cosmic-scroll {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+
+  display: grid;
+  place-items: center;
+
+  width: 35px;
+  height: 35px;
+
+  color: #b68bee;
+  font-size: 20px;
+
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+
+  50% {
+    transform: translate(-50%, 7px);
+  }
+}
+
+/* =========================================
+   STARTUP REVEAL ANIMATION
+========================================= */
+
+.is-intro .hero-status,
+.is-intro .orbit-universe,
+.is-intro .cosmic-introduction,
+.is-intro .cosmic-scroll {
+  opacity: 0;
+}
+
+.portfolio:not(.is-intro) .hero-status {
+  animation: cosmicReveal 0.7s ease both;
+}
+
+.portfolio:not(.is-intro) .orbit-universe {
+  animation: universeReveal 1.3s
+    cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.portfolio:not(.is-intro) .cosmic-eyebrow {
+  animation: cosmicReveal 0.8s ease 0.35s both;
+}
+
+.portfolio:not(.is-intro) .cosmic-introduction h1 {
+  animation: cosmicReveal 0.8s ease 0.5s both;
+}
+
+.portfolio:not(.is-intro) .cosmic-role {
+  animation: cosmicReveal 0.8s ease 0.65s both;
+}
+
+.portfolio:not(.is-intro) .cosmic-description {
+  animation: cosmicReveal 0.8s ease 0.8s both;
+}
+
+.portfolio:not(.is-intro) .cosmic-actions {
+  animation: cosmicReveal 0.8s ease 0.95s both;
+}
+
+@keyframes cosmicReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes universeReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+    filter: blur(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .cosmic-hero {
+    padding: 105px 20px 80px;
+  }
+
+  .orbit-universe {
+    height: 320px;
+  }
+
+  .orbit-item {
+    width: 44px;
+    height: 44px;
+  }
+
+  .technology-icon {
+    font-size: 23px;
+    border-radius: 14px;
+  }
+
+  .cosmic-introduction h1 {
+    letter-spacing: -1.5px;
+  }
+
+  .cosmic-role p {
+    letter-spacing: 2px;
+  }
+
+  .cosmic-description {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cosmic-hero {
+    padding: 100px 18px 75px;
+  }
+
+  .orbit-universe {
+    height: 265px;
+    margin-top: 20px;
+  }
+
+  .energy-core {
+    height: 57%;
+  }
+
+  .portrait-wrapper {
+    height: 83%;
+    top: 6%;
+  }
+
+  .orbit-item {
+    width: 37px;
+    height: 37px;
+  }
+
+  .technology-icon {
+    font-size: 20px;
+    border-radius: 11px;
+  }
+
+  .cosmic-introduction h1 {
+    font-size: clamp(36px, 10vw, 46px);
+    line-height: 1.15;
+  }
+
+  .cosmic-introduction h1 span {
+    display: block;
+  }
+
+  .cosmic-eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+  }
+
+  .cosmic-role {
+    gap: 10px;
+  }
+
+  .cosmic-role p {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+  }
+
+  .role-line {
+    width: 25px;
+  }
+
+  .cosmic-description {
+    max-width: 330px;
+    font-size: 13px;
+  }
+
+  .cosmic-actions {
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .cosmic-button {
+    height: 46px;
+    padding: 0 15px;
+    font-size: 12px;
+  }
+
+  .cosmic-github {
+    width: 46px;
+    height: 46px;
+  }
+
+  .hero-status {
+    font-size: 11px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-hero *,
+  .cosmic-hero *::before,
+  .cosmic-hero *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .cosmic-portrait {
+    transform: translateX(-50%);
+  }
+
+  .portrait-aura {
+    transform: translate(-50%, -50%);
+  }
+
+  .cosmic-scroll {
+    transform: translateX(-50%);
+  }
+
+  .orbit-item:nth-child(1) {
+    offset-distance: 0%;
+  }
+
+  .orbit-item:nth-child(2) {
+    offset-distance: 20%;
+  }
+
+  .orbit-item:nth-child(3) {
+    offset-distance: 40%;
+  }
+
+  .orbit-item:nth-child(4) {
+    offset-distance: 60%;
+  }
+
+  .orbit-item:nth-child(5) {
+    offset-distance: 80%;
+  }
+}
