@@ -193,7 +193,7 @@ export default function HeroSection() {
             </a>
 
             <a
-              href={asset("files/John-Carl-Monacillo-Resume.pdf")}
+              href={asset("files/John_Carl_Monacillo_Resume.pdf")}
               className="cosmic-button cosmic-secondary"
               download="John-Carl-Monacillo-Resume.pdf"
             >
